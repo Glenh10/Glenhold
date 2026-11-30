@@ -2,7 +2,7 @@
 
 FAQ = [{'id': 'pricing',
   'q': 'How much does monthly bookkeeping cost?',
-  'a': 'Monthly starting prices are $350 for Essential, $450 for Core, and $700 for Strategic. Your quote depends on transaction volume, the number of accounts, '
+  'a': 'Monthly starting prices are $500 for Essential, $850 for Core, and $1,500 for Strategic. Your quote depends on transaction volume, the number of accounts, '
        'and reporting complexity. Cleanup, catch-up, consulting, and training are quoted separately.'},
  {'id': 'monthly-services',
   'q': 'What is included in monthly bookkeeping?',

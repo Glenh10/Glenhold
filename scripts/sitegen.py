@@ -36,7 +36,7 @@ GUIDES = [
         "path": "/bookkeeping-cost/",
         "label": "Bookkeeping cost",
         "title": "How Much Does Small Business Bookkeeping Cost? | Glenhold",
-        "description": "Plain-English guide to small business bookkeeping cost. Essential starts at $350 a month, Core at $450, and Strategic at $700. The final quote depends on scope.",
+        "description": "Plain-English guide to small business bookkeeping cost. Essential starts at $500 a month, Core at $850, and Strategic at $1,500. The final quote depends on scope.",
         "card_title": "How much bookkeeping costs",
         "card_text": "Essential, Core, and Strategic, and what changes the quote.",
         "lastmod": "2026-11-23",
@@ -334,17 +334,17 @@ def area_nodes(cities: list[dict], extras: list[dict]) -> list[dict]:
 
 
 MONTHLY_BOOKKEEPING_TIERS = (
-    ("Essential", 350, (
+    ("Essential", 500, (
         "A few bank or credit card accounts",
         "Straightforward income and expenses",
         "Monthly reconciliations and financial statements",
     )),
-    ("Core", 450, (
+    ("Core", 850, (
         "More transactions across several accounts",
         "Payroll entries, loan activity, or payment processor deposits",
         "Additional balances to track and reconcile",
     )),
-    ("Strategic", 700, (
+    ("Strategic", 1500, (
         "High transaction volume or multiple sales channels",
         "Project or class tracking, accrual accounting, or more involved reporting",
         "More receivables, payables, or clearing accounts to reconcile",
@@ -405,7 +405,7 @@ def business_graph(area: list[dict], *, homepage: bool = False) -> list[dict]:
             "opens": "06:00",
             "closes": "18:00",
         }],
-        "priceRange": "Monthly bookkeeping starting at $350; quoted by scope",
+        "priceRange": "Monthly bookkeeping starting at $500; quoted by scope",
         "areaServed": area,
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
