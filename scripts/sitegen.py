@@ -84,7 +84,6 @@ PAGES: list[dict] = []
 NAV = [
     ("/", "Home"),
     ("/services/", "Services"),
-    ("/pricing/", "Pricing"),
     ("/who-we-work-with/", "Who we serve"),
     ("/service-areas/", "Areas"),
     ("/resources/", "Resources"),
@@ -248,7 +247,6 @@ def footer(cities: list[dict], path: str) -> str:
         <h4>Explore</h4>
         <ul>
           <li><a href="/services/">Services</a></li>
-          <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/who-we-work-with/">Who we work with</a></li>
           <li><a href="/service-areas/">Service areas</a></li>
           <li><a href="/bookkeeping-faq/">Bookkeeping FAQ</a></li>
