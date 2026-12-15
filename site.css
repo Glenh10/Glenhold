@@ -561,6 +561,9 @@ details p {max-width:800px;margin-top:12px;color:var(--text-muted)}
   .nav-links { flex-wrap: wrap; overflow: visible; white-space: normal; gap: 8px 14px; }
   .footer-col h4, .footer-col ul { text-align: left !important; }
 }
+@media (max-width: 430px) {
+  .nav-links { max-width: 17.5rem; }
+}
 @media (min-width: 901px) and (max-width: 1100px) {
   .hub-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -616,6 +619,13 @@ a.btn-outline-slate, a.btn-outline-slate:visited {color:var(--text);border-color
 /* Public YouTube channel feature; videos open on YouTube. */
 .hero-social {flex-wrap:wrap}
 .video-section {background:var(--cream-dark)}
+
+/* Homepage bands alternate white and cream. Pricing was the cream band
+   between Services and industries; industries keeps that cream so the
+   rhythm continues through FAQ, about, and video. */
+#who {background:var(--cream-dark)}
+#about {background:var(--cream-dark)}
+main > .video-section {background:var(--white)}
 .video-inner {display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;max-width:var(--content-width);margin:0 auto}
 .video-section .section-sub {margin-bottom:24px}
 .video-channel-card {background:var(--slate);color:var(--white);border-radius:6px;padding:32px}
