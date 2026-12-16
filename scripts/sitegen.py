@@ -33,13 +33,13 @@ SERVICE_PATHS = {
 # Public guides. Kept out of the top navigation so the header stays one compact row.
 GUIDES = [
     {
-        "path": "/bookkeeping-cost/",
-        "label": "Bookkeeping cost",
-        "title": "How Much Does Small Business Bookkeeping Cost? | Glenhold",
-        "description": "Plain-English guide to small business bookkeeping cost. Essential starts at $500 a month, Core at $850, and Strategic at $1,500. The final quote depends on scope.",
-        "card_title": "How much bookkeeping costs",
-        "card_text": "Essential, Core, and Strategic, and what changes the quote.",
-        "lastmod": "2026-11-23",
+        "path": "/bookkeeping-scope/",
+        "label": "Bookkeeping scope",
+        "title": "What Shapes Your Bookkeeping Scope? | Glenhold",
+        "description": "What shapes the work involved in monthly bookkeeping, including accounts, transaction volume, and reporting needs.",
+        "card_title": "What shapes your bookkeeping scope",
+        "card_text": "Accounts, transaction volume, and the reports you need.",
+        "lastmod": "2026-12-15",
     },
     {
         "path": "/bookkeeper-vs-diy/",
@@ -84,7 +84,6 @@ PAGES: list[dict] = []
 NAV = [
     ("/", "Home"),
     ("/services/", "Services"),
-    ("/pricing/", "Pricing"),
     ("/who-we-work-with/", "Who we serve"),
     ("/service-areas/", "Areas"),
     ("/resources/", "Resources"),
@@ -248,7 +247,6 @@ def footer(cities: list[dict], path: str) -> str:
         <h4>Explore</h4>
         <ul>
           <li><a href="/services/">Services</a></li>
-          <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/who-we-work-with/">Who we work with</a></li>
           <li><a href="/service-areas/">Service areas</a></li>
           <li><a href="/bookkeeping-faq/">Bookkeeping FAQ</a></li>
@@ -333,42 +331,6 @@ def area_nodes(cities: list[dict], extras: list[dict]) -> list[dict]:
     return nodes
 
 
-MONTHLY_BOOKKEEPING_TIERS = (
-    ("Essential", 500, (
-        "A few bank or credit card accounts",
-        "Straightforward income and expenses",
-        "Monthly reconciliations and financial statements",
-    )),
-    ("Core", 850, (
-        "More transactions across several accounts",
-        "Payroll entries, loan activity, or payment processor deposits",
-        "Additional balances to track and reconcile",
-    )),
-    ("Strategic", 1500, (
-        "High transaction volume or multiple sales channels",
-        "Project or class tracking, accrual accounting, or more involved reporting",
-        "More receivables, payables, or clearing accounts to reconcile",
-    )),
-)
-
-
-def offer(name: str, minimum: int, description: str) -> dict:
-    specification = {
-        "@type": "UnitPriceSpecification",
-        "minPrice": minimum,
-        "priceCurrency": "USD",
-        "unitText": "month",
-    }
-    return {
-        "@type": "Offer",
-        "name": name,
-        "url": abs_url("/pricing/"),
-        "priceCurrency": "USD",
-        "description": description,
-        "priceSpecification": specification,
-    }
-
-
 def business_graph(area: list[dict], *, homepage: bool = False) -> list[dict]:
     business = {
         "@type": ["AccountingService", "LocalBusiness"],
@@ -405,11 +367,10 @@ def business_graph(area: list[dict], *, homepage: bool = False) -> list[dict]:
             "opens": "06:00",
             "closes": "18:00",
         }],
-        "priceRange": "Monthly bookkeeping starting at $500; quoted by scope",
         "areaServed": area,
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Bookkeeping services and monthly estimates",
+            "name": "Bookkeeping services",
             "itemListElement": [
                 {"@type": "OfferCatalog", "name": "Services", "itemListElement": [
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Monthly bookkeeping", "url": abs_url("/monthly-bookkeeping/")}},
@@ -418,10 +379,6 @@ def business_graph(area: list[dict], *, homepage: bool = False) -> list[dict]:
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Financial statements", "url": abs_url("/financial-statements/")}},
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "CPA-ready books", "url": abs_url("/cpa-ready-books/")}},
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Loan-ready financials", "url": abs_url("/loan-ready-books/")}},
-                ]},
-                {"@type": "OfferCatalog", "name": "Monthly bookkeeping estimates", "itemListElement": [
-                    offer(f"{name} monthly bookkeeping", minimum, f"Starting at ${minimum:,} per month. Final price quoted by scope.")
-                    for name, minimum, _ in MONTHLY_BOOKKEEPING_TIERS
                 ]},
             ],
         },
@@ -521,7 +478,7 @@ def faq_node(items: list[tuple[str, str]], path: str) -> dict:
     }
 
 
-def service_node(name: str, path: str, description: str, area: list[dict], offer_node=None) -> dict:
+def service_node(name: str, path: str, description: str, area: list[dict]) -> dict:
     node = {
         "@type": "Service",
         "@id": abs_url(path) + "#service",
@@ -532,8 +489,6 @@ def service_node(name: str, path: str, description: str, area: list[dict], offer
         "url": abs_url(path),
         "areaServed": area,
     }
-    if offer_node:
-        node["offers"] = offer_node
     return node
 
 

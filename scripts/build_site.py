@@ -12,7 +12,7 @@ from industries import INDUSTRIES
 from faqs import FAQ
 from sitegen import (ROOT, HOME, LASTMOD, PAGES, CALENDAR, EMAIL, YOUTUBE,
     INDEXNOW_KEY, GUIDES, area_nodes, write_page, faq_node, faq_html, service_node,
-    MONTHLY_BOOKKEEPING_TIERS, esc, crumb_html, contact_block, chips, hub_cards, related_links, cta)
+    esc, crumb_html, contact_block, chips, hub_cards, related_links, cta)
 
 CORE_CITIES = ['simi-valley','moorpark','thousand-oaks','westlake-village','camarillo','santa-clarita']
 EXTRAS = [dict(schema_type='Place',schema_name=n,contained=c) for n,c in [
@@ -51,22 +51,6 @@ for item in FAQ:
 def section(title, body):
     return '<section><h2>'+title+'</h2>'+body+'</section>'
 
-PRICING_INTRO = "I review your books before quoting. Your monthly price depends on transaction volume, the accounts I’ll reconcile, and the reporting you need."
-
-
-def price_cards():
-    cards = []
-    for name, minimum, points in MONTHLY_BOOKKEEPING_TIERS:
-        bullets = ''.join(f'<li>{esc(point)}</li>' for point in points)
-        cards.append(
-            f'<div class="pricing-card"><h3>{esc(name)}</h3>'
-            f'<p class="pricing-price"><span class="pricing-prefix">Starting at</span>${minimum:,} <span>/ mo</span></p>'
-            f'<hr class="pricing-divider"><ul class="pricing-list">{bullets}</ul>'
-            '<a class="btn-slate" href="#contact">Request a quote</a></div>'
-        )
-    return '<div class="pricing-grid">' + ''.join(cards) + "</div>"
-
-
 def write_inner(title,description,path,h1,lede,body,crumbs=None,extra=None,faqs=None,contact=True):
     crumbs=crumbs or [('Home','/'),(h1,path)]
     nodes=list(extra or [])
@@ -77,30 +61,30 @@ def write_inner(title,description,path,h1,lede,body,crumbs=None,extra=None,faqs=
     lede = customer_voice(lede)
     header='<header class="page-hero"><div class="breadcrumb">'+crumb_html(crumbs)+'</div><h1>'+esc(h1)+'</h1><p>'+esc(lede)+'</p>'
     if contact:header+='<a class="btn-primary" href="'+CALENDAR+'" target="_blank" rel="noopener noreferrer">Book a Free Call</a>'
-    article_class = {"/pricing/": "article-body pricing-page", "/about/": "article-body about-page"}.get(path, "article-body")
+    article_class = {"/about/": "article-body about-page"}.get(path, "article-body")
     main=header+'</header><article class="'+article_class+'">'+body+'</article>'
     if contact:main+=contact_block(path)
     write_page(title,description,path,main,crumbs,nodes,CITIES,AREA)
 
 SERVICES=[
-    dict(slug='monthly-bookkeeping',name='Monthly bookkeeping',description='Monthly bookkeeping from $500 for businesses near Simi Valley. Transaction categorization, reconciliation, and clear financial reports.',lede='Keep your books current and understand how your business is doing.',body=
+    dict(slug='monthly-bookkeeping',name='Monthly bookkeeping',description='Monthly bookkeeping for businesses near Simi Valley. Transaction categorization, reconciliation, and clear financial reports.',lede='Keep your books current and understand how your business is doing.',body=
         section('A monthly routine you can rely on','<p>Glenhold Bookkeeping helps business owners keep their records organized throughout the year. You work directly with Jack, a former Big 4 accountant and Certified QuickBooks ProAdvisor based in Simi Valley.</p><p>The work starts with your accounts, how you get paid, and the reports you need. We agree on the scope and a monthly schedule before getting started.</p>')+
         section('What is included','<ul><li><strong>Transaction categorization:</strong> organize income and expenses in accounts suited to your business.</li><li><strong>Bank and credit card reconciliation:</strong> check the books against statements and resolve differences.</li><li><strong>Monthly financial reports:</strong> receive a profit and loss statement and balance sheet.</li><li><strong>Email support:</strong> get answers to bookkeeping questions between closes.</li></ul><p>The target is to deliver reports by the 15th of the following month, once the necessary statements and answers are available.</p>')+
-        section('How monthly pricing works','<p>Monthly bookkeeping starts at $500. I quote after reviewing your books and the reporting you need. <a href="/pricing/">See monthly pricing estimates</a>.</p>')+
+        section('Getting started','<p>We’ll review your accounts, discuss the reports you need, and agree on the work before we begin. <a href="/getting-started/">See what to prepare</a>.</p>')+
         section('Need to catch up first?','<p>If previous months are unfinished, <a href="/cleanup-catch-up/">cleanup and catch-up</a> can establish a reliable starting point. If you prefer to maintain the books yourself, ask about <a href="/quickbooks-online/">QuickBooks Online training</a>.</p>')),
     dict(slug='cleanup-catch-up',name='Cleanup and catch-up bookkeeping',description='Catch up on unfinished bookkeeping, reconcile accounts, and prepare clear financial reports. Simi Valley-based Glenhold quotes each cleanup by scope.',lede='Get unfinished bookkeeping back on track.',body=
         section('Start with a clear picture of the work','<p>Whether you are a few months behind or need to sort through older records, Glenhold can help assess what needs attention. Cleanup corrects existing records; catch-up completes periods that have not been finished. A project may involve both.</p>')+
         section('What a project can include','<ul><li>Organizing available statements and transaction exports.</li><li>Recording missing transactions and reviewing duplicates.</li><li>Resolving unmatched transfers and unclear entries with you.</li><li>Reconciling bank and credit card accounts.</li><li>Organizing the chart of accounts and preparing financial reports.</li><li>Identifying open questions for you or your tax preparer.</li></ul>')+
-        section('Pricing and timing','<p>Each project is quoted based on the number of periods, accounts, transactions, and corrections involved. Monthly bookkeeping is priced separately from historical cleanup work. Mention any deadlines during the first conversation so we can discuss a realistic schedule.</p>')+
+        section('Scope and timing','<p>Each project is quoted based on the number of periods, accounts, transactions, and corrections involved. Monthly bookkeeping is priced separately from historical cleanup work. Mention any deadlines during the first conversation so we can discuss a realistic schedule.</p>')+
         section('What to prepare','<p>Start with an account list, the periods you need help with, and a note of any missing records. Include accounts closed during the period. See the <a href="/getting-started/">handoff checklist</a> before gathering documents, or book a call to find out what is needed.</p>')),
     dict(slug='quickbooks-online',name='QuickBooks Online setup and training',description='QuickBooks Online setup, chart of accounts organization, training, and accuracy check-ins from a Certified QuickBooks ProAdvisor in Simi Valley.',lede='Build a system you understand and a routine you can maintain.',body=
         section('Help with your QuickBooks Online file','<p>Jack is a Certified QuickBooks ProAdvisor who can help you set up QuickBooks Online, organize your chart of accounts, or work through an existing bookkeeping issue.</p><p>Tell him what you want to do yourself and where you would like support. Training can focus on the tasks you handle rather than features you do not need.</p>')+
         section('Setup and training can cover','<ul><li>A chart of accounts that fits your business.</li><li>A routine for reviewing and categorizing transactions.</li><li>Understanding transfers and reconciling accounts.</li><li>Reading your profit and loss statement and balance sheet.</li><li>Accuracy check-ins on an agreed schedule.</li></ul>')+
         section('A specific question or ongoing support','<p>You can ask for help with a particular issue, discuss a cleanup, or move to <a href="/monthly-bookkeeping/">monthly bookkeeping</a>. Consulting and training are quoted separately. Software arrangements and the work included will be discussed as part of your quote.</p>')),
-    dict(slug='financial-statements',name='Financial statements',description='Understand your profit and loss statement and balance sheet. Monthly financial reports are included in monthly bookkeeping from $500.',lede='Clear reports that help you understand your business.',body=
+    dict(slug='financial-statements',name='Financial statements',description='Understand your profit and loss statement and balance sheet. Monthly financial reports are included in monthly bookkeeping.',lede='Clear reports that help you understand your business.',body=
         section('What you receive each month','<p>Monthly bookkeeping includes a profit and loss statement and a balance sheet, prepared from the bookkeeping records. The target is the 15th of the following month when the necessary information is available.</p>')+
         section('What the reports tell you','<p><strong>A profit and loss statement</strong> shows income, expenses, and profit over a period. <strong>A balance sheet</strong> shows assets, liabilities, and equity at a particular date. Together, they give you a fuller view than the bank balance alone.</p>')+
-        section('More context as your business grows','<p>If you need quarterly summaries, year-to-date comparisons, or reports tailored to your business, we can include those in your quote. <a href="/pricing/">See monthly pricing estimates</a>.</p><p>These are bookkeeping reports for management use and sharing with your tax preparer. If a lender or another recipient requires a specific report or assurance engagement, share that request before work begins.</p>')),
+        section('More context as your business grows','<p>If you need quarterly summaries, year-to-date comparisons, or reports tailored to your business, we can include those in your quote.</p><p>These are bookkeeping reports for management use and sharing with your tax preparer. If a lender or another recipient requires a specific report or assurance engagement, share that request before work begins.</p>')),
     dict(slug='cpa-ready-books',name='Books for your tax preparer',description='Organized transactions, reconciled accounts, and year-end financial reports for your CPA or tax preparer. Glenhold Bookkeeping is based in Simi Valley.',lede='Make the year-end handoff easier.',body=
         section('Give your tax preparer organized records','<p>Glenhold helps categorize transactions, reconcile bank and credit card accounts, and prepare financial reports. Keeping this work current means fewer loose ends when it is time to share the books with your CPA or tax preparer.</p>')+
         section('What the handoff can include','<ul><li>A year-to-date profit and loss statement and year-end balance sheet.</li><li>Reconciled bank and credit card accounts for the agreed periods.</li><li>Relevant loan and owner-transaction records, when provided.</li><li>A list of unresolved items or questions that need review.</li></ul><p>Tax return preparation and filing are separate from the bookkeeping services described here.</p>')+
@@ -119,15 +103,15 @@ def build_services():
             [('Home','/'),('Services','/services/'),(p['name'],path)],extra)
     cards=[('/'+p['slug']+'/',p['name'],p['lede']) for p in SERVICES]
     body=section('Support for the stage you are in','<p>Hand off your monthly bookkeeping, catch up on unfinished records, or get help using QuickBooks Online. You work directly with Jack, who will discuss your needs and prepare a quote before work begins.</p>'+hub_cards(cards))
-    body+=section('A clear scope from the start','<p>Monthly bookkeeping starts at $500. Cleanup and training are quoted separately. Tell Jack about any special reporting, software, or filing requirements so the proposal accurately reflects what you need.</p><p><a href="/pricing/">View pricing</a> or <a href="/getting-started/">see what to prepare</a>.</p>')
-    write_inner('Bookkeeping Services | Glenhold Bookkeeping','Monthly bookkeeping, cleanup, and QuickBooks Online support for businesses around Simi Valley. Work directly with Jack. Monthly bookkeeping from $500.','/services/','Bookkeeping services','Practical help with your books, from setup to the monthly close.',body)
+    body+=section('A clear scope from the start','<p>Monthly bookkeeping, cleanup, and training can be scoped separately. Tell Jack about any special reporting, software, or filing requirements so the proposal accurately reflects what you need.</p><p><a href="/getting-started/">See what to prepare</a>.</p>')
+    write_inner('Bookkeeping Services | Glenhold Bookkeeping','Monthly bookkeeping, cleanup, and QuickBooks Online support for businesses around Simi Valley. Work directly with Jack.','/services/','Bookkeeping services','Practical help with your books, from setup to the monthly close.',body)
 
 def build_industries():
     for i in INDUSTRIES:
         path='/who-we-work-with/'+i['slug']+'/'
         body=section('Bookkeeping that fits how you operate',''.join('<p>'+esc(p)+'</p>' for p in i['paragraphs']))
         body+=section('Useful details for the first call','<ul>'+''.join('<li>'+esc(p)+'</li>' for p in i['points'])+'</ul>')
-        body+=section('Choose the help you need','<p><a href="/monthly-bookkeeping/">Monthly bookkeeping</a> keeps the records current. <a href="/cleanup-catch-up/">Cleanup and catch-up</a> address unfinished periods. <a href="/quickbooks-online/">QuickBooks Online support</a> helps with setup, training, or specific questions.</p><p>Glenhold is based in Simi Valley and works with businesses across <a href="/service-areas/">surrounding communities</a>. Monthly bookkeeping starts at $500, with the scope and final quote based on your needs.</p>')
+        body+=section('Choose the help you need','<p><a href="/monthly-bookkeeping/">Monthly bookkeeping</a> keeps the records current. <a href="/cleanup-catch-up/">Cleanup and catch-up</a> address unfinished periods. <a href="/quickbooks-online/">QuickBooks Online support</a> helps with setup, training, or specific questions.</p><p>Glenhold is based in Simi Valley and works with businesses across <a href="/service-areas/">surrounding communities</a>.</p>')
         write_inner('Bookkeeping for '+i['name']+' | Glenhold','Bookkeeping for '+i['name'].lower()+' in Simi Valley and surrounding communities. Monthly support, cleanup, and QuickBooks Online help.',path,'Bookkeeping for '+i['name'].lower(),i['intro'],body,
             [('Home','/'),('Who we work with','/who-we-work-with/'),(i['name'],path)])
     cards=[('/who-we-work-with/'+i['slug']+'/',i['name'],i['intro']) for i in INDUSTRIES if i['slug'] != 'restaurants']
@@ -157,8 +141,8 @@ def build_cities():
             continue
         lede, first, second = LOCAL_PAGE_CONTENT[city['slug']]
         body = section('How I can help', '<p>' + esc(first) + '</p><p>' + esc(second) + '</p>')
-        body += section('Services and pricing', '<p><a href="/monthly-bookkeeping/">Monthly bookkeeping</a> starts at $500. <a href="/cleanup-catch-up/">Cleanup and catch-up</a> and <a href="/quickbooks-online/">QuickBooks Online support</a> are quoted separately.</p><p>Monthly bookkeeping includes transaction categorization, bank and credit card reconciliation, and financial statements. Additional reporting is quoted based on what you need.</p><p><a href="/pricing/">See monthly pricing</a> or <a href="/getting-started/">see what to prepare</a> for a handoff.</p>')
-        write_inner('Bookkeeping in ' + city['name'] + ' | Glenhold', 'Monthly bookkeeping, cleanup, and QuickBooks Online help for businesses in ' + city['name'] + '. Work directly with Jack. Monthly bookkeeping from $500.', path, 'Bookkeeping for ' + city['name'] + ' businesses', lede, body, [('Home','/'),('Service areas','/service-areas/'),(city['name'],path)])
+        body += section('Bookkeeping services', '<p><a href="/monthly-bookkeeping/">Monthly bookkeeping</a> keeps your books current. For unfinished periods or specific questions, I also offer <a href="/cleanup-catch-up/">cleanup and catch-up</a> and <a href="/quickbooks-online/">QuickBooks Online support</a>.</p><p>Monthly bookkeeping includes transaction categorization, bank and credit card reconciliation, and financial statements. Additional reporting is quoted based on what you need.</p><p><a href="/getting-started/">See what to prepare for a handoff</a>.</p>')
+        write_inner('Bookkeeping in ' + city['name'] + ' | Glenhold', 'Monthly bookkeeping, cleanup, and QuickBooks Online help for businesses in ' + city['name'] + '. Work directly with Jack.', path, 'Bookkeeping for ' + city['name'] + ' businesses', lede, body, [('Home','/'),('Service areas','/service-areas/'),(city['name'],path)])
     body = section('Southern California service areas', '<p>Glenhold is based in Simi Valley, California. Explore the Ventura County and Los Angeles County communities below for local bookkeeping information.</p>')
     for county in ['Ventura County', 'Los Angeles County']:
         members = [c for c in CITIES if c['group'] == county]
@@ -174,16 +158,16 @@ def build_cities():
 
 
 def build_faq():
-    body=section('Before we get started','<p>Here are answers to common questions about pricing, services, and working with Jack. If your situation needs a closer look, book a free call or send a message.</p>')
+    body=section('Before we get started','<p>Here are answers to common questions about services and working with Jack. If your situation needs a closer look, book a free call or send a message.</p>')
     body+='<section>'+''.join('<details id="'+i['id']+'"><summary>'+esc(i['q'])+'</summary><p>'+esc(i['a'])+'</p></details>' for i in FAQ)+'</section>'
-    write_inner('Bookkeeping FAQ | Glenhold Bookkeeping','Answers about bookkeeping pricing, monthly reports, catch-up, QuickBooks Online, service areas, and getting started with Glenhold.','/bookkeeping-faq/','Your bookkeeping questions, answered','What to expect from the services and the first conversation.',body,extra=[faq_node([(i['q'],i['a']) for i in FAQ],'/bookkeeping-faq/')])
+    write_inner('Bookkeeping FAQ | Glenhold Bookkeeping','Answers about monthly reports, catch-up, QuickBooks Online, service areas, and getting started with Glenhold.','/bookkeeping-faq/','Your bookkeeping questions, answered','What to expect from the services and the first conversation.',body,extra=[faq_node([(i['q'],i['a']) for i in FAQ],'/bookkeeping-faq/')])
 
 def build_resources():
     guides=[(guide['path'], guide['card_title'], guide['card_text']) for guide in GUIDES]
-    cards=[('/getting-started/','What to give your bookkeeper','An account and records checklist for a smoother handoff.'),('/bookkeeping-faq/','Common questions','Pricing, monthly reports, cleanup, and getting started.'),('/financial-statements/','Understand your reports','What a profit and loss statement and balance sheet tell you.'),('/pricing/','See monthly pricing','See what affects your quote and what to expect each month.')]
+    cards=[('/getting-started/','What to give your bookkeeper','An account and records checklist for a smoother handoff.'),('/bookkeeping-faq/','Common questions','Monthly reports, cleanup, and getting started.'),('/financial-statements/','Understand your reports','What a profit and loss statement and balance sheet tell you.')]
     body=section('Guides','<p>These are the questions I hear most often before someone hires a bookkeeper. Start with the one that matches where you are.</p>'+hub_cards(guides))
     body+=section('Start here',hub_cards(cards))
-    write_inner('Bookkeeping Resources | Glenhold Bookkeeping','Guides on bookkeeping cost, hiring, catch-up, and what to ask before you hire, plus checklists and pricing.','/resources/','Bookkeeping resources','Guides for choosing a bookkeeper, plus practical help preparing your records.',body)
+    write_inner('Bookkeeping Resources | Glenhold Bookkeeping','Bookkeeping guides on scoping the work, hiring, catch-up, and what to prepare before getting started.','/resources/','Bookkeeping resources','Guides for choosing a bookkeeper, plus practical help preparing your records.',body)
 
 def build_getting_started():
     body=section('Start with the basics','<p>For an introductory call, tell Jack about your business, the number of accounts, whether your books are current, and the help you need. You do not need to gather every record before that conversation.</p><p>Once the work is scoped, this checklist can help prepare for a handoff. Ask how to share sensitive documents before sending them.</p>')
@@ -238,10 +222,22 @@ def build_mission():
                [('Home', '/'), ('Mission', '/mission/')], [], CITIES, AREA)
 
 
-def build_pricing():
-    body=section('Monthly bookkeeping estimates', '<p>These estimates reflect the work involved in maintaining your books. Cleanup, catch-up, consulting, and training are quoted separately.</p>'+price_cards()+'<div class="pricing-guarantee">Love your first month of books, or it’s free</div>')
-    body+=section('What goes into your quote','<p>Before work begins, we’ll agree on what’s included, when to expect your reports, and your monthly price. Tax return preparation and filing are separate from bookkeeping.</p><p>The first-month guarantee applies to monthly bookkeeping. Discuss the details with Jack when agreeing on your scope.</p>')
-    write_inner('Bookkeeping Pricing from $500 per Month | Glenhold','Monthly starting prices are $500 for Essential, $850 for Core, and $1,500 for Strategic. Cleanup and training are quoted separately.','/pricing/','Monthly bookkeeping pricing',PRICING_INTRO,body)
+def write_legacy_pricing_redirect():
+    dest = ROOT / "pricing" / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text('''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url=/contact/">
+  <link rel="canonical" href="https://glenhold.com/contact/">
+  <title>Contact Glenhold Bookkeeping | Glenhold Bookkeeping</title>
+</head>
+<body><main><h1>Contact Glenhold Bookkeeping</h1><p><a href="/contact/">Continue to contact glenhold bookkeeping</a>.</p></main></body>
+</html>
+''', encoding="utf-8")
 
 
 def build_contact():
@@ -259,14 +255,13 @@ def build_home():
     main='<section class="hero"><div class="hero-content"><h1>Books you can trust</h1><p class="hero-sub">I’ll keep your bookkeeping current and walk you through your financial reports, so you know where things stand. You’ll work directly with me from our first call.</p><div class="hero-ctas"><a class="btn-primary" href="'+CALENDAR+'" target="_blank" rel="noopener noreferrer">Book a Free Call</a><a class="btn-ghost" href="#contact">Send a Message</a></div><div class="hero-photo-mobile"><img src="/headshot.jpg" width="1000" height="1333" alt="Jack, founder of Glenhold Bookkeeping" style="width:75%;height:auto;display:block;border-radius:6px;margin:0 auto"></div><div class="hero-social"><a href="https://share.google/ZFSpIuhD39akrC2DT" target="_blank" rel="noopener noreferrer">Find us on Google</a><a href="https://www.yelp.com/biz/glenhold-bookkeeping-simi-valley" target="_blank" rel="noopener noreferrer">Yelp profile</a><a href="https://www.youtube.com/@bookkeepingbizblueprint" target="_blank" rel="noopener noreferrer">YouTube</a></div><p class="hero-proof">Former Big 4 Accountant · Certified QuickBooks ProAdvisor</p></div><div class="hero-photo"><div class="hero-photo-box">'+photo+'</div></div></section>'
     cards=[('/monthly-bookkeeping/','Monthly bookkeeping','Keep transactions organized, accounts reconciled, and reports current.'),('/cleanup-catch-up/','Cleanup & catch-up','Get unfinished periods in order and establish a reliable starting point.'),('/quickbooks-online/','QuickBooks Online help','Set up your file, improve your routine, or get help with specific questions.')]
     main+='<section class="services" id="services"><div class="section-label">Services</div><h2 class="section-title">How I can help with your accounting</h2><p class="section-sub">Hand off the monthly work, catch up on a backlog, or get help doing it yourself.</p>'+hub_cards(cards)+'</section>'
-    main+='<section class="pricing" id="pricing"><div class="section-label">Pricing</div><h2 class="section-title">Monthly bookkeeping pricing</h2><p class="section-sub">'+esc(PRICING_INTRO)+'</p><div class="pricing-guarantee">Love your first month of books, or it’s free</div>'+price_cards()+'<div class="content-links"><a href="/pricing/">See how pricing works</a></div></section>'
     main+='<section class="services" id="who"><div class="section-label">Who I work with</div><h2 class="section-title">Bookkeeping across industries</h2><p class="section-sub">I work with service firms, retailers, trades, and professional practices. We’ll build the scope around how your business operates.</p><div class="content-links"><a href="/who-we-work-with/">Explore business types</a></div></section>'
     homefaq=[(i['q'],i['a']) for i in FAQ if i['id'] in ['industries','catch-up','owner','tax-preparer']]
     main+='<section class="faq-section" id="faq"><h2 class="section-title">Before we talk</h2>'+faq_html(homefaq)+'<div class="content-links"><a href="/bookkeeping-faq/">Read all questions</a></div></section>'
     main+='<section class="about" id="about"><div class="about-inner"><div class="about-photo-box">'+portrait('aboutme','Jack fly fishing on the coast')+'</div><div class="about-content"><div class="section-label">Meet your bookkeeper</div><h2 class="section-title">Hi, I’m Jack</h2>'+bio(homepage=True)+'<p><a href="/about/">More about Glenhold</a></p></div></div></section>'
     main+=youtube_section()
     main+=cta('Ready to get your books in order?','Start with a free call to discuss the help you need.')+contact_block('/')
-    write_page('Bookkeeping & Financial Reporting | Glenhold','Monthly bookkeeping, catch-up, and QuickBooks Online support. Work directly with Jack. Monthly bookkeeping starts at $500.','/',main,[('Home','/')],[faq_node(homefaq,'/')],CITIES,AREA)
+    write_page('Bookkeeping & Financial Reporting | Glenhold','Monthly bookkeeping, catch-up, and QuickBooks Online support. Work directly with Jack.','/',main,[('Home','/')],[faq_node(homefaq,'/')],CITIES,AREA)
 
 def write_discovery():
     (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: https://glenhold.com/sitemap.xml\n')
@@ -274,8 +269,8 @@ def write_discovery():
     entries=[(p['path'], LASTMOD) for p in PAGES] + [(guide['path'], guide['lastmod']) for guide in GUIDES]
     urls += ['<url><loc>'+HOME+path+'</loc><lastmod>'+lastmod+'</lastmod></url>' for path, lastmod in sorted(entries, key=lambda item: item[0])]
     (ROOT/'sitemap.xml').write_text('\n'.join(urls+['</urlset>'])+'\n')
-    facts='# Glenhold Bookkeeping\n\nSimi Valley-based business bookkeeping. Work directly with Jack, a former Big 4 accountant and Certified QuickBooks ProAdvisor. Glenhold Bookkeeping is the client-facing name of Glenhold Advisory LLC.\n\nPhone: (805) 419-3451\nEmail: jack@glenhold.com\nYouTube: https://www.youtube.com/@bookkeepingbizblueprint (Bookkeeping Business Blueprint)\n\nMonthly starting prices are $500 for Essential, $850 for Core, and $1,500 for Strategic. Quotes depend on volume, accounts, and reporting complexity. Cleanup and training are quoted separately. Tax return preparation and filing are separate from the listed bookkeeping plans.\n\n## Pages\n'
-    short=[p for p in PAGES if p['path'] in ['/','/services/','/pricing/','/contact/','/service-areas/','/bookkeeping-faq/','/mission/','/privacy/']]
+    facts='# Glenhold Bookkeeping\n\nSimi Valley-based business bookkeeping. Work directly with Jack, a former Big 4 accountant and Certified QuickBooks ProAdvisor. Glenhold Bookkeeping is the client-facing name of Glenhold Advisory LLC.\n\nPhone: (805) 419-3451\nEmail: jack@glenhold.com\nYouTube: https://www.youtube.com/@bookkeepingbizblueprint (Bookkeeping Business Blueprint)\n\nMonthly bookkeeping is scoped around your volume, accounts, and reporting needs. Cleanup and training are scoped separately. Tax return preparation and filing are not part of the bookkeeping services.\n\n## Pages\n'
+    short=[p for p in PAGES if p['path'] in ['/','/services/','/contact/','/service-areas/','/bookkeeping-faq/','/mission/','/privacy/']]
     line=lambda p:'- ['+p['title']+']('+HOME+p['path']+'): '+p['description']+'\n'
     (ROOT/'llms.txt').write_text(facts+''.join(line(p) for p in short)+''.join(line(guide) for guide in GUIDES))
     (ROOT/'llms-full.txt').write_text(facts+''.join(line(p) for p in PAGES)+'\n## Questions\n'+''.join('### '+i['q']+'\n\n'+i['a']+'\n\n' for i in FAQ))
@@ -284,7 +279,8 @@ def write_discovery():
 
 def main():
     PAGES.clear()
-    for build in [build_home,build_services,build_industries,build_cities,build_faq,build_resources,build_getting_started,build_about,build_mission,build_pricing,build_contact,build_privacy]:build()
+    for build in [build_home,build_services,build_industries,build_cities,build_faq,build_resources,build_getting_started,build_about,build_mission,build_contact,build_privacy]:build()
+    write_legacy_pricing_redirect()
     write_discovery()
     print('Generated',len(PAGES),'indexable pages and 24 legacy location redirects.')
 

@@ -227,56 +227,7 @@
 
     .service-list li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
 
-    /* PRICING */
-    .pricing { background: var(--cream-dark); }
-
-    .pricing-guarantee {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--slate);
-      color: var(--sage-light);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 100px;
-      margin-bottom: 48px;
-    }
-
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-
-    .pricing-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 36px 28px; position: relative; display: flex; flex-direction: column; }
-
-    .pricing-card .btn-slate { margin-top: auto; }
-
-    .pricing-card.featured { border-color: var(--sage); box-shadow: 0 8px 40px rgba(163,203,157,0.2); }
-
-    .pricing-badge {
-      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      background: var(--sage); color: var(--slate);
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 4px 14px; border-radius: 100px; white-space: nowrap;
-    }
-
-    .pricing-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--slate); margin-bottom: 4px; }
-
-    .pricing-tagline { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 20px; }
-
-    .pricing-price { font-size: 2rem; font-weight: 700; color: var(--slate); margin-bottom: 4px; position: relative; padding-top: 1.5rem; }
-    .pricing-price .pricing-prefix { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); position: absolute; top: 0; left: 0; }
-
-    .pricing-price span { font-size: 0.95rem; font-weight: 400; color: var(--text-muted); }
-
-    .pricing-best { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 24px; font-style: italic; }
-
-    .pricing-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 24px; }
-
-    .pricing-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
-
-    .pricing-list li { font-size: 0.9rem; display: flex; gap: 10px; align-items: flex-start; color: var(--text); }
-
-    .pricing-list li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; }
-
+    /* SHARED BUTTONS */
     .btn-slate { display: block; text-align: center; background: var(--slate); color: var(--white); padding: 13px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; }
 
     .btn-slate:hover { background: var(--slate-mid); }
@@ -284,17 +235,6 @@
     .btn-sage { display: block; text-align: center; background: var(--sage); color: var(--slate); padding: 13px 20px; border-radius: var(--radius); font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; }
 
     .btn-sage:hover { background: #88b882; }
-
-    .pricing-note {
-      margin-top: 40px; background: var(--white); border: 1px solid var(--border);
-      border-radius: 6px; padding: 24px 28px; display: flex; gap: 16px; align-items: flex-start;
-    }
-
-    .pricing-note-icon { font-size: 1.4rem; flex-shrink: 0; }
-
-    .pricing-note p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-
-    .pricing-note strong { color: var(--text); }
 
     /* TESTIMONIALS */
     .testimonials { background: var(--slate); }
@@ -457,7 +397,7 @@
       .hero-sub { margin-left: auto; margin-right: auto; }
       .nav-phone { display: block; }
       .nav-wordmark { max-width: 120px; }
-      .services-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
       .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
       .about-photo-box { height: 420px; }
       .nav-links { display: none; }
@@ -623,18 +563,6 @@ a.btn-outline-slate, a.btn-outline-slate:visited {color:var(--text);border-color
 .video-channel-card p {color:var(--sage-light);font-size:.95rem;margin:0;overflow-wrap:anywhere}
 @media(max-width:800px){.video-inner{grid-template-columns:1fr;gap:28px}.video-channel-card{padding:24px}}
 
-/* Pricing-page cards use component spacing rather than article defaults. */
-.article-body.pricing-page {width:90%;max-width:var(--content-width);padding:40px 0 64px}
-.pricing-page .pricing-grid {margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.pricing-page .pricing-card {padding:28px 24px;min-width:0}
-.pricing-page .pricing-card h3 {font-size:1.3rem;margin:0 0 16px}
-.pricing-page .pricing-price {font-size:2.25rem;line-height:1.25;margin:0 0 24px;padding-top:1.5rem;max-width:none}
-.pricing-page .pricing-divider {margin:0 0 24px}
-.pricing-page .pricing-list {padding:0;margin:0 0 28px;max-width:none;gap:14px}
-.pricing-page .pricing-list li {margin:0;font-size:1rem;line-height:1.5}
-.pricing-page .pricing-card .btn-slate {margin-top:auto}
-.pricing-page .pricing-guarantee {display:flex;width:fit-content;max-width:100%;margin:24px auto 0;text-align:center;justify-content:center}
-@media(max-width:960px){.pricing-page .pricing-grid {grid-template-columns:1fr}.pricing-page .pricing-card {padding:24px}}
 
 /* About-page composition. */
 .article-body.about-page {width:90%;max-width:var(--content-width);padding:56px 0 64px}
@@ -661,3 +589,10 @@ a.btn-outline-slate, a.btn-outline-slate:visited {color:var(--text);border-color
 .mission-note .article-body p {font-size:1.05rem;line-height:1.8;margin-bottom:24px}
 .mission-note .article-body section {padding:12px 0 0}
 .mission-note .article-body .mission-signature {margin:24px 0 28px}
+
+/* Homepage section rhythm: white, cream, white, cream, then white. */
+main > #who,
+main > #about.about { background: var(--cream); }
+main > #videos.video-section { background: var(--white); }
+main > #who .section-sub { margin-bottom: 20px; }
+main > #who .content-links { margin-top: 0; }

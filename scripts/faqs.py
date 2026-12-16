@@ -1,9 +1,9 @@
 """Client questions; the visible answers also supply FAQ structured data."""
 
-FAQ = [{'id': 'pricing',
-  'q': 'How much does monthly bookkeeping cost?',
-  'a': 'Monthly starting prices are $500 for Essential, $850 for Core, and $1,500 for Strategic. Your quote depends on transaction volume, the number of accounts, '
-       'and reporting complexity. Cleanup, catch-up, consulting, and training are quoted separately.'},
+FAQ = [{'id': 'monthly-scope',
+  'q': 'How do you scope monthly bookkeeping?',
+  'a': 'I review your accounts, transaction volume, and reporting needs before preparing a quote. '
+       'Cleanup, catch-up, consulting, and training are scoped separately.'},
  {'id': 'monthly-services',
   'q': 'What is included in monthly bookkeeping?',
   'a': 'Monthly bookkeeping includes transaction categorization, bank and credit card reconciliation, a profit and '
@@ -45,10 +45,6 @@ FAQ = [{'id': 'pricing',
   'a': 'Start with the type of business, the number of bank and credit card accounts, whether the books are '
        'current, and the help you want. Mention any deadlines. There is no need to send bank statements or '
        'sensitive records with your first message.'},
- {'id': 'guarantee',
-  'q': 'What does the first-month guarantee cover?',
-  'a': 'Love your first month of monthly bookkeeping, or that month is free. Cleanup, catch-up, consulting, and '
-       'training are scoped separately. Discuss the details with Jack before work begins.'},
  {'id': 'get-started',
   'q': 'How do I get started?',
   'a': 'Book a free introductory call or send a message through the website. Jack will reply within one business '
