@@ -169,6 +169,7 @@ def contact_block(path: str) -> str:
             </div>
           </div>
 ''' if path not in ("/", "/service-areas/") else ""
+    ai_option = '            <option>AI Implementation Consulting</option>\n' if path in ("/", "/contact/") else ""
     return f'''<section class="contact" id="contact">
     <div class="contact-inner">
       <div class="contact-info">
@@ -213,7 +214,7 @@ def contact_block(path: str) -> str:
             <option>Monthly Bookkeeping</option>
             <option>Cleanup / Catch-Up</option>
             <option>Consulting &amp; Training</option>
-            <option>Not sure yet</option>
+{ai_option}            <option>Not sure yet</option>
           </select>
         </div>
         <div class="form-group">

@@ -250,11 +250,28 @@ def build_privacy():
     body+=section('Questions about your information','<p>Contact <a href="mailto:jack@glenhold.com">jack@glenhold.com</a> with questions about this website’s information handling or requests concerning information you have provided.</p><p>Website forms and advertising measurement are separate from any arrangements for exchanging client bookkeeping records.</p>')
     write_inner('Website Privacy Notice | Glenhold Bookkeeping','How Glenhold’s website uses inquiry information, form processing, booking services, and advertising measurement.','/privacy/','Website privacy notice','Information about inquiries and website measurement.',body,contact=False)
 
+def ai_consulting_section():
+    return '''<section class="ai-consulting" id="ai-consulting" aria-labelledby="ai-consulting-title">
+  <div class="ai-consulting-intro">
+    <div class="section-label">Practical AI for small teams</div>
+    <h2 class="section-title" id="ai-consulting-title">AI implementation consulting</h2>
+    <p class="section-sub">I help small teams use AI for everyday work, like sorting incoming documents, drafting internal checklists, or cutting down on repetitive bookkeeping admin. We start with one workflow you already use.</p>
+    <a class="btn-slate-solid" href="#contact">Talk through a workflow</a>
+  </div>
+  <ol class="ai-steps" aria-label="How we work together">
+    <li><span class="ai-step-number" aria-hidden="true">01</span><div><h3>Find a useful starting point</h3><p>We look at how the work gets done today and pick a task worth improving.</p></div></li>
+    <li><span class="ai-step-number" aria-hidden="true">02</span><div><h3>Build and test it together</h3><p>I set up the workflow and test it with your team. Approvals and financial decisions stay with you.</p></div></li>
+    <li><span class="ai-step-number" aria-hidden="true">03</span><div><h3>Hand it over to your team</h3><p>I document how it works and show your team how to use it and when to review the results.</p></div></li>
+  </ol>
+</section>'''
+
+
 def build_home():
     photo='<picture><img src="/headshot.jpg" width="1000" height="1333" alt="Jack, founder of Glenhold Bookkeeping" decoding="async" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center -10%"></picture>'
     main='<section class="hero"><div class="hero-content"><h1>Books you can trust</h1><p class="hero-sub">I’ll keep your bookkeeping current and walk you through your financial reports, so you know where things stand. You’ll work directly with me from our first call.</p><div class="hero-ctas"><a class="btn-primary" href="'+CALENDAR+'" target="_blank" rel="noopener noreferrer">Book a Free Call</a><a class="btn-ghost" href="#contact">Send a Message</a></div><div class="hero-photo-mobile"><img src="/headshot.jpg" width="1000" height="1333" alt="Jack, founder of Glenhold Bookkeeping" style="width:75%;height:auto;display:block;border-radius:6px;margin:0 auto"></div><div class="hero-social"><a href="https://share.google/ZFSpIuhD39akrC2DT" target="_blank" rel="noopener noreferrer">Find us on Google</a><a href="https://www.yelp.com/biz/glenhold-bookkeeping-simi-valley" target="_blank" rel="noopener noreferrer">Yelp profile</a><a href="https://www.youtube.com/@bookkeepingbizblueprint" target="_blank" rel="noopener noreferrer">YouTube</a></div><p class="hero-proof">Former Big 4 Accountant · Certified QuickBooks ProAdvisor</p></div><div class="hero-photo"><div class="hero-photo-box">'+photo+'</div></div></section>'
     cards=[('/monthly-bookkeeping/','Monthly bookkeeping','Keep transactions organized, accounts reconciled, and reports current.'),('/cleanup-catch-up/','Cleanup & catch-up','Get unfinished periods in order and establish a reliable starting point.'),('/quickbooks-online/','QuickBooks Online help','Set up your file, improve your routine, or get help with specific questions.')]
     main+='<section class="services" id="services"><div class="section-label">Services</div><h2 class="section-title">How I can help with your accounting</h2><p class="section-sub">Hand off the monthly work, catch up on a backlog, or get help doing it yourself.</p>'+hub_cards(cards)+'</section>'
+    main+=ai_consulting_section()
     main+='<section class="services" id="who"><div class="section-label">Who I work with</div><h2 class="section-title">Bookkeeping across industries</h2><p class="section-sub">I work with service firms, retailers, trades, and professional practices. We’ll build the scope around how your business operates.</p><div class="content-links"><a href="/who-we-work-with/">Explore business types</a></div></section>'
     homefaq=[(i['q'],i['a']) for i in FAQ if i['id'] in ['industries','catch-up','owner','tax-preparer']]
     main+='<section class="faq-section" id="faq"><h2 class="section-title">Before we talk</h2>'+faq_html(homefaq)+'<div class="content-links"><a href="/bookkeeping-faq/">Read all questions</a></div></section>'

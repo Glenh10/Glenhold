@@ -590,9 +590,54 @@ a.btn-outline-slate, a.btn-outline-slate:visited {color:var(--text);border-color
 .mission-note .article-body section {padding:12px 0 0}
 .mission-note .article-body .mission-signature {margin:24px 0 28px}
 
-/* Homepage section rhythm: white, cream, white, cream, then white. */
-main > #who,
-main > #about.about { background: var(--cream); }
-main > #videos.video-section { background: var(--white); }
+/* Homepage section rhythm after the services introduction. */
+main > #ai-consulting,
+main > #faq.faq-section { background: var(--cream); }
 main > #who .section-sub { margin-bottom: 20px; }
 main > #who .content-links { margin-top: 0; }
+
+.ai-consulting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+.ai-consulting .section-sub { max-width: 49ch; margin-bottom: 24px; }
+.ai-steps {
+  list-style: none;
+  margin: 0;
+  padding: 4px 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+}
+.ai-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 21px 0;
+  align-items: start;
+}
+.ai-steps li + li { border-top: 1px solid var(--border); }
+.ai-step-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sage-light);
+  color: var(--slate);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.ai-steps h3 {
+  margin: 0 0 5px;
+  font: 400 1.2rem/1.25 'DM Serif Display', serif;
+  color: var(--slate);
+}
+.ai-steps p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-muted); }
+@media (max-width: 760px) {
+  .ai-consulting { grid-template-columns: minmax(0, 1fr); }
+  .ai-steps { padding-inline: 18px; }
+  .ai-steps li { gap: 12px; }
+}
